@@ -1,0 +1,11 @@
+services:
+  linuxdo-auto-read-lite:
+    build:
+      context: .
+    container_name: linuxdo-auto-read-lite
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./secrets:/run/secrets:ro

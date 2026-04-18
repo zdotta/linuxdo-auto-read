@@ -1,0 +1,26 @@
+{
+  "name": "linuxdo-auto-read-lite",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --experimental-strip-types --test --test-isolation=none",
+    "verify": "npm run typecheck && npm run test",
+    "run-once": "node --experimental-strip-types src/cli.ts run-once",
+    "schedule": "node --experimental-strip-types src/cli.ts schedule",
+    "probe:http-login": "node --experimental-strip-types tools/probe-http-login.ts",
+    "auth:http": "node --experimental-strip-types src/cli.ts auth-http",
+    "auth:playwright": "node --experimental-strip-types src/cli.ts auth-playwright"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "otpauth": "^9.4.1",
+    "playwright": "^1.56.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.9.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
